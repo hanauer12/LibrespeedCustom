@@ -1,0 +1,45 @@
+services:
+  librespeed:
+    build:
+      context: .
+      dockerfile: Dockerfile.custom
+    container_name: librespeed-custom
+    ports:
+      - "8080:80"
+    environment:
+      - MODE=standalone
+      - TELEMETRY=true
+      - ENABLE_ID_OBFUSCATION=false
+      - PASSWORD=password
+      - EMAIL=yourmail@example.com
+      - IPINFO_APIKEY=
+      - DISTANCE=km
+      - WEBPORT=80
+      # Configurações do MySQL
+      - DB_TYPE=mysql
+      - DB_HOSTNAME=mysql
+      - DB_NAME=speedtest
+      - DB_USERNAME=speedtest
+      - DB_PASSWORD=speedtest123
+      - DB_PORT=3306
+    depends_on:
+      - mysql
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0
+    container_name: librespeed-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword123
+      MYSQL_DATABASE: speedtest
+      MYSQL_USER: speedtest
+      MYSQL_PASSWORD: speedtest123
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    ports:
+      - "3307:3306"
+    restart: unless-stopped
+
+volumes:
+  mysql-data:

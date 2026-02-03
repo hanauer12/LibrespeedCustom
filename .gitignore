@@ -1,0 +1,16 @@
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Docker
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

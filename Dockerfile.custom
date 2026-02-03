@@ -1,0 +1,25 @@
+FROM adolfintel/speedtest:latest
+
+# Instalar extensão PDO MySQL para PHP
+RUN docker-php-ext-install pdo_mysql
+
+# Habilitar módulo headers do Apache para CORS
+RUN a2enmod headers && \
+    a2enmod rewrite
+
+# Copia os arquivos customizados para dentro do container
+COPY custom-frontend/index.html /var/www/html/index.html
+COPY custom-frontend/assets /var/www/html/assets
+
+# Copia configuração CORS
+COPY .htaccess-cors /var/www/html/.htaccess
+
+# Copia configuração de telemetria (MySQL)
+COPY telemetry_settings.php /var/www/html/results/telemetry_settings.php
+
+# Copia script de teste
+COPY test-db-connection.php /var/www/html/test-db-connection.php
+
+# Define permissões corretas
+RUN chown -R www-data:www-data /var/www/html && \
+    chmod -R 755 /var/www/html

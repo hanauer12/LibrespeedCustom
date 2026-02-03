@@ -1,0 +1,24 @@
+# Habilitar CORS para central do assinante
+<IfModule mod_headers.c>
+    # Permitir requisições de qualquer origem (ou especifique http://localhost:3002)
+    Header set Access-Control-Allow-Origin "*"
+
+    # Métodos HTTP permitidos
+    Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+
+    # Headers permitidos
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+
+    # Permitir credenciais (se necessário)
+    Header set Access-Control-Allow-Credentials "true"
+
+    # Cache de preflight por 1 hora
+    Header set Access-Control-Max-Age "3600"
+</IfModule>
+
+# Responder OPTIONS requests com 200 OK
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_METHOD} OPTIONS
+    RewriteRule ^(.*)$ $1 [R=200,L]
+</IfModule>
